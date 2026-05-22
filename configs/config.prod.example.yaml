@@ -1,0 +1,34 @@
+app:
+  name: radius
+  env: prod
+  port: "8080"
+  read_timeout: 10s
+  write_timeout: 10s
+  shutdown_timeout: 15s
+
+log:
+  level: info
+  format: json
+  output: file
+  file: logs/app.log
+  max_size: 100
+  max_backups: 7
+  max_age: 30
+  compress: true
+
+mysql:
+  dsn: user:password@tcp(mysql.example.com:3306)/radius?charset=utf8mb4&parseTime=True&loc=Local
+  max_idle_conns: 20
+  max_open_conns: 200
+  conn_max_lifetime: 1h
+
+redis:
+  addr: redis.example.com:6379
+  password: change-this-redis-password
+  db: 0
+
+jwt:
+  secret: change-this-to-a-strong-random-secret
+  issuer: radius
+  access_expires_in: 168h
+  refresh_expires_in: 720h

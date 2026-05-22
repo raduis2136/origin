@@ -1,0 +1,27 @@
+app:
+  name: radius
+  env: local
+  port: "8080"
+  read_timeout: 10s
+  write_timeout: 10s
+  shutdown_timeout: 10s
+
+log:
+  level: debug
+  format: json
+
+mysql:
+  dsn: root:password@tcp(127.0.0.1:3306)/radius?charset=utf8mb4&parseTime=True&loc=Local
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_lifetime: 1h
+
+redis:
+  addr: 127.0.0.1:6379
+  password: ""
+  db: 0
+
+jwt:
+  secret: please-change-this-secret
+  issuer: radius
+  expires_in: 24h
